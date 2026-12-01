@@ -1,0 +1,4 @@
+[submodule "dosbox-x"]
+	path = dosbox-x
+	url = https://github.com/mogeldev/dosbox-x.git
+	branch = ai-mcp-bridge

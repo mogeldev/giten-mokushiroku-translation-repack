@@ -1,0 +1,38 @@
+# game data never goes in the repo
+*.iso
+*.ISO
+*.hdi
+*.HDI
+*.fdi
+*.FDI
+*.dds
+*.DDS
+
+# extracted data, build output, local runs
+work/
+out/
+build/
+emulator/
+launcher.json
+*.png
+*.wav
+
+# python
+__pycache__/
+*.pyc
+
+# .NET
+Launcher/bin/
+Launcher/obj/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# third-party patches carry game bytes
+*.bps
+*.ips
+*.xdelta
+!translation/*/base.bps

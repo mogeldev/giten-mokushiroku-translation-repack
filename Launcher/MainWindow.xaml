@@ -1,0 +1,186 @@
+<Window x:Class="GitenLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Giten Megami Tensei: Tokyo Mokushiroku" Icon="Assets/app.ico"
+        Width="980" Height="930" MinWidth="880" MinHeight="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Fg}" FontFamily="Segoe UI" FontSize="13">
+    <Grid>
+        <!-- key art: goddess and logo stay clear at the top, the lower half fades into the panels -->
+        <Image Source="Assets/art.jpg" Stretch="UniformToFill" VerticalAlignment="Top"
+               RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.RenderTransform>
+                <TranslateTransform Y="-90"/>
+            </Image.RenderTransform>
+        </Image>
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0" Color="#40000000"/>
+                    <GradientStop Offset="0.30" Color="#00000000"/>
+                    <GradientStop Offset="0.52" Color="#300C0E12"/>
+                    <GradientStop Offset="0.62" Color="#D80C0E12"/>
+                    <GradientStop Offset="1" Color="#F40C0E12"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <Grid Margin="24,0,24,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="300"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="175"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- footer -->
+            <DockPanel Grid.Row="4" Margin="2,10,2,0">
+                <TextBlock DockPanel.Dock="Right" Text="PC-98  ·  English translation repack" Foreground="{StaticResource Dim}" FontSize="11"/>
+                <TextBlock x:Name="CreditText" Foreground="{StaticResource Dim}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+
+            <!-- settings -->
+            <Border Grid.Row="1" Style="{StaticResource GlassPanel}">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="22"/>
+                        <ColumnDefinition Width="330"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- left: images -->
+                    <StackPanel Grid.Column="0">
+                        <StackPanel x:Name="ImagesPanel">
+                        <TextBlock Style="{StaticResource Caption}" Text="HARD-DISK IMAGE  (your copy, never modified)"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="..." MinWidth="0" Width="28" Height="24" Padding="0" Margin="6,0,0,0" Click="BrowseHd"/>
+                            <TextBox x:Name="HdBox" Height="24" FontSize="11" VerticalContentAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="BOOT FLOPPY IMAGE" Margin="0,8,0,4"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="..." MinWidth="0" Width="28" Height="24" Padding="0" Margin="6,0,0,0" Click="BrowseFd"/>
+                            <TextBox x:Name="FdBox" Height="24" FontSize="11" VerticalContentAlignment="Center"/>
+                        </DockPanel></StackPanel>
+                        <DockPanel Margin="0,8,0,0">
+                            <TextBlock Style="{StaticResource Caption}" Text="Patched image:" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="OutBox" Foreground="{StaticResource Dim}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                        </DockPanel>
+                        <TextBlock Foreground="{StaticResource Dim}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Text="Savegames live inside the patched image: deleting it or patching again erases them (one per language)."/>
+                    </StackPanel>
+
+                    <!-- right: language, picture, music -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource Caption}" Text="LANGUAGE"/>
+                        <ComboBox x:Name="LangBox" DisplayMemberPath="Name"/>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Caption}" Text="PICTURE"/>
+                                <ComboBox x:Name="FilterBox"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource Caption}" Text="MUSIC"/>
+                                <ComboBox x:Name="MusicBox"/>
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <CheckBox x:Name="FullscreenBox" Content="Fullscreen"
+                                      ToolTip="Start the game in fullscreen. F11+F switches while playing."/>
+                            <CheckBox x:Name="AspectBox" Content="Keep 4:3" Margin="18,0,0,0"
+                                      ToolTip="Off: stretch the picture to fill the window"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <!-- controls: full width, two compact columns -->
+                    <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="0,10,0,0" Padding="0,8,0,0"
+                            BorderBrush="#1FFFFFFF" BorderThickness="0,1,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource Caption}" Text="CONTROLS" Margin="0,1,16,0"/>
+                            <TextBlock Grid.Column="1" Foreground="{StaticResource Dim}" FontSize="11" LineHeight="16" TextWrapping="Wrap" Margin="0,0,16,0"
+                                       Text="Mouse: left click = select / confirm, right click = cancel.&#10;Dungeon (numpad): 8 forward · 2 back · 4 / 6 side-step · 7 / 9 turn · 5 turn around."/>
+                            <TextBlock Grid.Column="2" Foreground="{StaticResource Dim}" FontSize="11" LineHeight="16" TextWrapping="Wrap"
+                                       Text="Street map: click a road to walk. Talk: press TALK, then click the demon.&#10;Quit via SYSTEM · DOSBox-X: F11+F fullscreen · Ctrl+F10 capture / release mouse."/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- actions + progress -->
+            <Grid Grid.Row="2" Margin="0,14,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="PatchBtn" Style="{StaticResource Primary}" Content="Patch &amp; Play" Width="160" Height="40" FontSize="14" Click="PatchAndPlay"/>
+                <Button x:Name="PlayBtn" Grid.Column="1" Content="Play patched" Width="140" Height="40" Margin="10,0,0,0" Click="PlayPatched"/>
+                <StackPanel Grid.Column="2" Margin="18,0,0,0" VerticalAlignment="Center">
+                    <DockPanel>
+                        <TextBlock x:Name="StepText" Text="Ready" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TimeText" DockPanel.Dock="Right" HorizontalAlignment="Right" Foreground="{StaticResource Dim}"/>
+                    </DockPanel>
+                    <ProgressBar x:Name="Bar" Height="12" Margin="0,7,0,0" Minimum="0" Maximum="100"
+                                 Background="#33FFFFFF" Foreground="{StaticResource Accent}" BorderThickness="0">
+                        <ProgressBar.Template>
+                            <ControlTemplate TargetType="ProgressBar">
+                                <Grid>
+                                    <Border x:Name="PART_Track" CornerRadius="6" Background="{TemplateBinding Background}"
+                                            BorderBrush="#33FFFFFF" BorderThickness="1"/>
+                                    <Border x:Name="PART_Indicator" CornerRadius="6" HorizontalAlignment="Left"
+                                            Background="{TemplateBinding Foreground}" Margin="1">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="{Binding Foreground.Color, RelativeSource={RelativeSource TemplatedParent}}"
+                                                              BlurRadius="10" ShadowDepth="0" Opacity="0.6"/>
+                                        </Border.Effect>
+                                    </Border>
+                                </Grid>
+                            </ControlTemplate>
+                        </ProgressBar.Template>
+                    </ProgressBar>
+                </StackPanel>
+            </Grid>
+
+            <!-- log: step chips + the last lines of the running step (full log on demand) -->
+            <Border Grid.Row="3" Style="{StaticResource GlassPanel}" Padding="12,8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock Style="{StaticResource Caption}" Text="LOG" Margin="0" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="MoreBtn" Content="Show full log" Padding="10,2" Margin="0,0,12,0" Click="ToggleFull"/>
+                            <CheckBox x:Name="VerboseBox" Content="Details" Foreground="{StaticResource Dim}" Margin="0,0,12,0"/>
+                            <Button Content="Copy log" Padding="10,2" Click="CopyLog"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <UniformGrid Grid.Row="1" x:Name="Chips" Rows="1" Margin="0,0,0,8"/>
+                    <!-- live view: bottom-aligned, wraps, never scrolls -->
+                    <ItemsControl Grid.Row="2" x:Name="LiveLog" VerticalAlignment="Bottom" ClipToBounds="True"
+                                  FontFamily="Consolas" FontSize="12"/>
+                    <!-- full log: hidden scroll bar, smooth auto-follow -->
+                    <ScrollViewer Grid.Row="2" x:Name="LogScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Hidden"
+                                  HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+                        <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent"
+                                 BorderThickness="0" Padding="0" FontFamily="Consolas" FontSize="12"
+                                 VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
